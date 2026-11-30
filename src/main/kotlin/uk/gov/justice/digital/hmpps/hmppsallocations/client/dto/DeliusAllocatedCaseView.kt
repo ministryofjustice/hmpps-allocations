@@ -34,6 +34,7 @@ data class AllocatedActiveEvent @JsonCreator constructor(
   val sentence: AllocatedEventSentence?,
   val offences: List<AllocatedEventOffences>,
   val requirements: List<AllocatedEventRequirement>,
+  val licenseConditions: List<AllocatedEventLicenseCondition>,
 )
 
 data class AllocatedEventRequirement @JsonCreator constructor(
@@ -53,4 +54,9 @@ data class AllocatedEventSentence @JsonCreator constructor(
   val startDate: LocalDate,
   val endDate: LocalDate,
   val length: String,
+)
+
+data class AllocatedEventLicenseCondition @JsonCreator constructor(
+  val mainCategory: String,
+  val subCategory: String,
 )
