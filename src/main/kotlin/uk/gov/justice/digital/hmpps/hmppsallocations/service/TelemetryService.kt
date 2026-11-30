@@ -4,7 +4,6 @@ import com.microsoft.applicationinsights.TelemetryClient
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.stereotype.Component
 import uk.gov.justice.digital.hmpps.hmppsallocations.jpa.entity.UnallocatedCaseEntity
-import java.time.LocalDateTime
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -26,7 +25,6 @@ class TelemetryService(@Autowired private val telemetryClient: TelemetryClient) 
         TEAM_CODE to unallocatedCaseEntity.teamCode,
         PROVIDER_CODE to unallocatedCaseEntity.providerCode,
         "allocatedTeamCode" to teamCode,
-        "wmtPeriod" to getWmtPeriod(LocalDateTime.now()),
         "startTime" to unallocatedCaseEntity.createdDate.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
         "endTime" to ZonedDateTime.now().truncatedTo(ChronoUnit.SECONDS).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
       ),
