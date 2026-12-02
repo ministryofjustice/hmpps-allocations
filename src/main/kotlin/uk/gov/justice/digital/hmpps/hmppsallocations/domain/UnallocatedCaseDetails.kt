@@ -46,7 +46,7 @@ data class UnallocatedCaseDetails @JsonCreator constructor(
   @Schema(description = "Sentence description", example = "SA2020 Suspended Sentence Order")
   val sentenceDescription: String?,
   val requirements: List<UnallocatedCaseRequirement>?,
-  val licenseCondition: List<UnallocatedCaseLicenseCondition>,
+  val licenseConditions: List<UnallocatedCaseLicenseCondition>,
   @Schema(description = "PNC Number")
   val pncNumber: String?,
   val courtReport: UnallocatedCaseDocument?,
@@ -185,7 +185,9 @@ data class UnallocatedCaseRequirement @JsonCreator constructor(
 }
 
 data class UnallocatedCaseLicenseCondition @JsonCreator constructor(
+  @Schema(description = "Main Category")
   val mainCategory: String,
+  @Schema(description = "Sub Category")
   val subCategory: String?,
 ) {
   companion object {

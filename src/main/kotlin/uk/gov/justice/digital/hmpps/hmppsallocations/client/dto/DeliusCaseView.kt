@@ -53,7 +53,7 @@ data class Requirement constructor(
 
 data class LicenseCondition constructor(
   val mainCategory: String,
-  val subCategory: String,
+  val subCategory: String?,
 )
 
 data class CaseViewDocument constructor(

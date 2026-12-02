@@ -30,6 +30,12 @@ fun deliusCaseViewNoCourtReportResponse() = """
         "length": "100 Hours"
       }
     ],
+    "licenseConditions": [
+      {
+        "mainCategory": "Test Condition",
+        "subCategory": "Placeholder"
+      }
+    ],
     "cpsPack": {
       "documentId": "efb7a4e8-3f4a-449c-bf6f-b1fc8def3410",
       "documentName": "cps.pdf",
