@@ -11,6 +11,7 @@ import uk.gov.justice.digital.hmpps.hmppsallocations.client.RecentAllocatedEvent
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.Staff
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.CaseViewDocument
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.DeliusCaseView
+import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.LicenseCondition
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.MainAddress
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.Offence
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.Requirement
@@ -45,6 +46,7 @@ data class UnallocatedCaseDetails @JsonCreator constructor(
   @Schema(description = "Sentence description", example = "SA2020 Suspended Sentence Order")
   val sentenceDescription: String?,
   val requirements: List<UnallocatedCaseRequirement>?,
+  val licenseConditions: List<UnallocatedCaseLicenseCondition>,
   @Schema(description = "PNC Number")
   val pncNumber: String?,
   val courtReport: UnallocatedCaseDocument?,
@@ -80,6 +82,7 @@ data class UnallocatedCaseDetails @JsonCreator constructor(
       deliusCaseView.sentence.endDate,
       deliusCaseView.sentence.description,
       deliusCaseView.requirements.map { UnallocatedCaseRequirement.from(it) },
+      deliusCaseView.licenseConditions.map { UnallocatedCaseLicenseCondition.from(it) },
       deliusCaseView.pncNumber,
       UnallocatedCaseDocument.from(deliusCaseView.courtReport),
       UnallocatedAssessment.from(assessment),
@@ -177,6 +180,20 @@ data class UnallocatedCaseRequirement @JsonCreator constructor(
       requirement.mainCategory,
       requirement.subCategory,
       requirement.length,
+    )
+  }
+}
+
+data class UnallocatedCaseLicenseCondition @JsonCreator constructor(
+  @Schema(description = "Main Category")
+  val mainCategory: String,
+  @Schema(description = "Sub Category")
+  val subCategory: String?,
+) {
+  companion object {
+    fun from(licenseCondition: LicenseCondition): UnallocatedCaseLicenseCondition = UnallocatedCaseLicenseCondition(
+      licenseCondition.mainCategory,
+      licenseCondition.subCategory,
     )
   }
 }
