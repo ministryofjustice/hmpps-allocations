@@ -82,7 +82,7 @@ data class UnallocatedCaseDetails @JsonCreator constructor(
       deliusCaseView.sentence.endDate,
       deliusCaseView.sentence.description,
       deliusCaseView.requirements.map { UnallocatedCaseRequirement.from(it) },
-      deliusCaseView.licenseConditions.map { UnallocatedCaseLicenseCondition.from(it) },
+      deliusCaseView.licenseConditions?.map { UnallocatedCaseLicenseCondition.from(it) } ?: emptyList(),
       deliusCaseView.pncNumber,
       UnallocatedCaseDocument.from(deliusCaseView.courtReport),
       UnallocatedAssessment.from(assessment),
