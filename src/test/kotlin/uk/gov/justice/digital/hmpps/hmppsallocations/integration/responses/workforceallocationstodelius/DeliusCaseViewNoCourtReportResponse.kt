@@ -30,7 +30,7 @@ fun deliusCaseViewNoCourtReportResponse() = """
         "length": "100 Hours"
       }
     ],
-    "licenseConditions": [
+    "licenceConditions": [
       {
         "mainCategory": "Test Condition",
         "subCategory": "Placeholder"

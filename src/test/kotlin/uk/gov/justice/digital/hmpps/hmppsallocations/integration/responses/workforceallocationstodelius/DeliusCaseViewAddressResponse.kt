@@ -27,7 +27,7 @@ fun deliusCaseViewAddressResponse(caseViewAddressIntegration: CaseViewAddressInt
       }
     ],
     "requirements": [],
-    "licenseConditions": [],
+    "licenceConditions": [],
     "age": 21
   }
 """.trimIndent()
