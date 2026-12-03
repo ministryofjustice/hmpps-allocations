@@ -12,7 +12,7 @@ import uk.gov.justice.digital.hmpps.hmppsallocations.client.HmppsTierApiClient
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.Name
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.WorkforceAllocationsToDeliusApiClient
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.AllocatedActiveEvent
-import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.AllocatedEventLicenseCondition
+import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.AllocatedEventLicenceCondition
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.AllocatedEventOffences
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.AllocatedEventRequirement
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.AllocatedEventSentence
@@ -84,7 +84,7 @@ class GetAllocatedCaseServiceTest {
           ),
           listOf(AllocatedEventOffences("Burglary", "Theft", true)),
           listOf(AllocatedEventRequirement("Curfew", null, "6 months")),
-          listOf(AllocatedEventLicenseCondition("test", "test")),
+          listOf(AllocatedEventLicenceCondition("test", "test")),
         ),
       ),
     )
@@ -167,7 +167,7 @@ class GetAllocatedCaseServiceTest {
           ),
           listOf(AllocatedEventOffences("Burglary", "Theft", true)),
           listOf(AllocatedEventRequirement("Curfew", "Must comply with curfew", "6 months")),
-          listOf(AllocatedEventLicenseCondition("test", "test")),
+          listOf(AllocatedEventLicenceCondition("test", "test")),
         ),
       ),
     )
@@ -221,7 +221,7 @@ class GetAllocatedCaseServiceTest {
           ),
           listOf(AllocatedEventOffences("Burglary", "Theft", true)),
           listOf(AllocatedEventRequirement("Curfew", "Must comply with curfew", "6 months")),
-          listOf(AllocatedEventLicenseCondition("test", "test")),
+          listOf(AllocatedEventLicenceCondition("test", "test")),
         ),
       ),
     )

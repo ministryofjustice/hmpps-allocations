@@ -12,7 +12,7 @@ data class DeliusCaseView constructor(
   val sentence: Sentence,
   val offences: List<Offence>,
   val requirements: List<Requirement>,
-  val licenseConditions: List<LicenseCondition>?,
+  val licenceConditions: List<LicenceCondition>?,
   val cpsPack: CaseViewDocument?,
   val preConvictionDocument: CaseViewDocument?,
   val courtReport: CaseViewDocument?,
@@ -51,7 +51,7 @@ data class Requirement constructor(
   val length: String,
 )
 
-data class LicenseCondition constructor(
+data class LicenceCondition constructor(
   val mainCategory: String,
   val subCategory: String?,
 )
