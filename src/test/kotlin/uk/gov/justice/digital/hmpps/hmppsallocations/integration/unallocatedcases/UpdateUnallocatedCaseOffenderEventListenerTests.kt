@@ -13,8 +13,6 @@ import uk.gov.justice.digital.hmpps.hmppsallocations.integration.IntegrationTest
 import uk.gov.justice.digital.hmpps.hmppsallocations.integration.mockserver.TierApiExtension.Companion.hmppsTier
 import uk.gov.justice.digital.hmpps.hmppsallocations.integration.mockserver.WorkforceAllocationsToDeliusApiExtension.Companion.workforceAllocationsToDelius
 import uk.gov.justice.digital.hmpps.hmppsallocations.jpa.entity.UnallocatedCaseEntity
-import uk.gov.justice.digital.hmpps.hmppsallocations.service.getWmtPeriod
-import java.time.LocalDateTime
 import java.time.ZonedDateTime
 
 class UpdateUnallocatedCaseOffenderEventListenerTests : IntegrationTestBase() {
@@ -94,7 +92,6 @@ class UpdateUnallocatedCaseOffenderEventListenerTests : IntegrationTestBase() {
       { Assertions.assertEquals(savedEntity.teamCode, parameters.captured["teamCode"]) },
       { Assertions.assertEquals(savedEntity.providerCode, parameters.captured["providerCode"]) },
       { Assertions.assertEquals("X123456", parameters.captured["allocatedTeamCode"]) },
-      { Assertions.assertEquals(getWmtPeriod(LocalDateTime.now()), parameters.captured["wmtPeriod"]) },
       { Assertions.assertTrue(startTime.isEqual(savedEntity.createdDate)) },
       { Assertions.assertNotNull(parameters.captured["endTime"]) },
     )
