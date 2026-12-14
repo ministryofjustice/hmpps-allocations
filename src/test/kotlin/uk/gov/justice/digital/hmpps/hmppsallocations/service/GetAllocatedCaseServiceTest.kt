@@ -84,7 +84,7 @@ class GetAllocatedCaseServiceTest {
           ),
           listOf(AllocatedEventOffences("Burglary", "Theft", true)),
           listOf(AllocatedEventRequirement("Curfew", null, "6 months")),
-          listOf(AllocatedEventLicenceCondition("test", "test")),
+          listOf(AllocatedEventLicenceCondition("test", "test", LocalDate.now())),
         ),
       ),
     )
@@ -167,7 +167,7 @@ class GetAllocatedCaseServiceTest {
           ),
           listOf(AllocatedEventOffences("Burglary", "Theft", true)),
           listOf(AllocatedEventRequirement("Curfew", "Must comply with curfew", "6 months")),
-          listOf(AllocatedEventLicenceCondition("test", "test")),
+          listOf(AllocatedEventLicenceCondition("test", "test", LocalDate.now())),
         ),
       ),
     )
@@ -221,7 +221,7 @@ class GetAllocatedCaseServiceTest {
           ),
           listOf(AllocatedEventOffences("Burglary", "Theft", true)),
           listOf(AllocatedEventRequirement("Curfew", "Must comply with curfew", "6 months")),
-          listOf(AllocatedEventLicenceCondition("test", "test")),
+          listOf(AllocatedEventLicenceCondition("test", "test", LocalDate.now())),
         ),
       ),
     )

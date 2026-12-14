@@ -189,11 +189,14 @@ data class UnallocatedCaseLicenceCondition @JsonCreator constructor(
   val mainCategory: String,
   @Schema(description = "Sub Category")
   val subCategory: String?,
+  @Schema(description = "Imposed (Release) Date")
+  val imposedReleaseDate: LocalDate,
 ) {
   companion object {
     fun from(licenceCondition: LicenceCondition): UnallocatedCaseLicenceCondition = UnallocatedCaseLicenceCondition(
       licenceCondition.mainCategory,
       licenceCondition.subCategory,
+      licenceCondition.imposedReleaseDate,
     )
   }
 }

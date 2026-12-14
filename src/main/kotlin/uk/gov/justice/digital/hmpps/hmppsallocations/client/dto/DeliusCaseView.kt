@@ -54,6 +54,7 @@ data class Requirement constructor(
 data class LicenceCondition constructor(
   val mainCategory: String,
   val subCategory: String?,
+  val imposedReleaseDate: LocalDate,
 )
 
 data class CaseViewDocument constructor(

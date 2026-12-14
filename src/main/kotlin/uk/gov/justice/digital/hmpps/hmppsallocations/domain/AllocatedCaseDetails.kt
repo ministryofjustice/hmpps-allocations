@@ -76,6 +76,7 @@ data class AllocatedEventRequirement @JsonCreator constructor(
 data class AllocatedEventLicenceCondition @JsonCreator constructor(
   val mainCategory: String,
   val subCategory: String,
+  val imposedReleaseDate: LocalDate,
 )
 
 data class AllocatedEventOffences @JsonCreator constructor(
