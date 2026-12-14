@@ -13,10 +13,12 @@ import org.springframework.core.io.Resource
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.reactive.function.BodyInserters
+import org.springframework.web.reactive.function.client.ClientResponse
 import org.springframework.web.reactive.function.client.WebClient
 import org.springframework.web.reactive.function.client.awaitBody
 import org.springframework.web.reactive.function.client.awaitBodyOrNull
 import org.springframework.web.reactive.function.client.awaitExchange
+import org.springframework.web.reactive.function.client.awaitExchangeOrNull
 import org.springframework.web.reactive.function.client.bodyToFlow
 import org.springframework.web.reactive.function.client.bodyToMono
 import org.springframework.web.reactive.function.client.createExceptionAndAwait
@@ -37,6 +39,7 @@ import uk.gov.justice.digital.hmpps.hmppsallocations.service.exception.EntityNot
 import java.time.Duration
 import java.time.LocalDate
 import java.time.ZonedDateTime
+import kotlin.text.get
 
 private const val NUMBER_OF_RETRIES = 3L
 private const val RETRY_INTERVAL = 3L
@@ -473,6 +476,34 @@ class WorkforceAllocationsToDeliusApiClient(private val webClient: WebClient) {
       throw AllocationsFailedDependencyException("/allocation-completed/order-manager?crn=$crn&eventNumber=$convictionNumber failed for 500, ${e.message}")
     }
   }
+
+  suspend fun getPersonByCrn(crn: String): PersonSummary? = getPerson(crn, "CRN") { response ->
+    when {
+      response.statusCode() == HttpStatus.OK -> response.awaitBody()
+      response.statusCode() == HttpStatus.NOT_FOUND ->
+        PersonSummary(crn, Name("Unknown", "", "Unknown"), "UNKNOWN")
+      response.statusCode().is5xxServerError ->
+        throw AllocationsFailedDependencyException("/person/$crn?type=CRN failed with ${response.statusCode()}")
+      else -> throw response.createExceptionAndAwait()
+    }
+  }
+
+  private suspend fun getPerson(
+    identifier: String,
+    identifierType: String,
+    responseHandler: suspend (ClientResponse) -> PersonSummary?,
+  ): PersonSummary? {
+    try {
+      return withTimeout(TIMEOUT_VALUE) {
+        webClient
+          .get()
+          .uri("/person/{identifier}?type={identifierType}", identifier, identifierType)
+          .awaitExchangeOrNull(responseHandler)
+      }
+    } catch (e: TimeoutCancellationException) {
+      throw AllocationsWebClientTimeoutException(e.message!!)
+    }
+  }
 }
 
 data class OfficerView(
@@ -582,4 +613,10 @@ data class DeliusUserAccess(
 
 data class AllocatedEvent @JsonCreator constructor(
   val teamCode: String,
+)
+
+data class PersonSummary @JsonCreator constructor(
+  val crn: String,
+  val name: Name,
+  val type: String,
 )

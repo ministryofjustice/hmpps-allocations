@@ -26,6 +26,8 @@ data class AllocatedCaseDetails @JsonCreator constructor(
   @Schema(description = "Latest tier of case", example = "D")
   val tier: String,
   val provisionalTier: Boolean,
+  @Schema(description = "Case Type", example = "COMMUNITY")
+  val type: String,
   val address: MainAddress?,
   @Schema(description = "Next Appointment Date", example = "2021-06-19")
   @JsonFormat(pattern = "yyyy-MM-dd", shape = STRING)
@@ -41,6 +43,7 @@ data class AllocatedCaseDetails @JsonCreator constructor(
       tier: String,
       provisionalTier: Boolean,
       crn: String,
+      type: String,
     ): AllocatedCaseDetails = AllocatedCaseDetails(
       deliusCaseView.name.getCombinedName(),
       crn,
@@ -49,6 +52,7 @@ data class AllocatedCaseDetails @JsonCreator constructor(
       calculateAge(deliusCaseView.dateOfBirth),
       tier,
       provisionalTier,
+      type,
       deliusCaseView.mainAddress?.let { MainAddress.from(it) },
       deliusCaseView.nextAppointmentDate,
       deliusCaseView.activeEvents,
@@ -76,6 +80,7 @@ data class AllocatedEventRequirement @JsonCreator constructor(
 data class AllocatedEventLicenceCondition @JsonCreator constructor(
   val mainCategory: String,
   val subCategory: String,
+  val imposedReleaseDate: LocalDate,
 )
 
 data class AllocatedEventOffences @JsonCreator constructor(

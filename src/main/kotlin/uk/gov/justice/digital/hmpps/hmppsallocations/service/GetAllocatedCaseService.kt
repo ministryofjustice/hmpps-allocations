@@ -33,6 +33,8 @@ class GetAllocatedCaseService(
     val deliusAllocatedCaseView: DeliusAllocatedCaseView = workforceAllocationsToDeliusApiClient
       .getAllocatedDeliusCaseView(crn).awaitSingle()
 
+    val deliusPersonSummary = workforceAllocationsToDeliusApiClient.getPersonByCrn(crn)
+
     val laoDetails = laoService.getCrnRestrictionStatus(userName, crn)
     val tier = tierApiClient.getTierByCrn(crn)
 
@@ -42,6 +44,7 @@ class GetAllocatedCaseService(
       tier!!.tierScore,
       tier.provisional,
       crn,
+      deliusPersonSummary!!.type,
     )
   }
 

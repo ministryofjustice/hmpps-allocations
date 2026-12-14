@@ -33,7 +33,8 @@ fun deliusCaseViewResponse() = """
   "licenceConditions": [
     {
       "mainCategory": "Test Condition",
-      "subCategory": "Placeholder"
+      "subCategory": "Placeholder",
+      "imposedReleaseDate": "2026-01-01"
     }
   ],
   "cpsPack": {

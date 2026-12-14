@@ -10,6 +10,7 @@ import reactor.core.publisher.Mono
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.AssessRisksNeedsApiClient
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.HmppsTierApiClient
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.Name
+import uk.gov.justice.digital.hmpps.hmppsallocations.client.PersonSummary
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.WorkforceAllocationsToDeliusApiClient
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.AllocatedActiveEvent
 import uk.gov.justice.digital.hmpps.hmppsallocations.client.dto.AllocatedEventLicenceCondition
@@ -84,9 +85,15 @@ class GetAllocatedCaseServiceTest {
           ),
           listOf(AllocatedEventOffences("Burglary", "Theft", true)),
           listOf(AllocatedEventRequirement("Curfew", null, "6 months")),
-          listOf(AllocatedEventLicenceCondition("test", "test")),
+          listOf(AllocatedEventLicenceCondition("test", "test", LocalDate.now())),
         ),
       ),
+    )
+
+    val deliusPersonSummary = PersonSummary(
+      crn = crn,
+      name = Name(forename = "John", middleName = null, surname = "Doe"),
+      "COMMUNITY",
     )
 
     val deliusCrnRestrictionStatus = DeliusCrnRestrictionStatus(
@@ -99,6 +106,7 @@ class GetAllocatedCaseServiceTest {
 
     // Arrange
     coEvery { workforceAllocationsToDeliusApiClient.getAllocatedDeliusCaseView(any()) } returns Mono.just(deliusCaseView)
+    coEvery { workforceAllocationsToDeliusApiClient.getPersonByCrn(any()) } returns deliusPersonSummary
     coEvery { laoService.getCrnRestrictionStatus(any(), any()) } returns deliusCrnRestrictionStatus
     coEvery { tierApiClient.getTierByCrn(any()) } returns tier
 
@@ -108,6 +116,7 @@ class GetAllocatedCaseServiceTest {
     // Assert
     assert(result!!.tier == tier.tierScore)
     assert(result.crn == crn)
+    assert(result.type == "COMMUNITY")
     assert(result.activeEvents.size == 1)
     assert(result.activeEvents.first().sentence!!.length == "12 months")
     assert(result.activeEvents.first().offences.first().mainOffence == true)
@@ -167,9 +176,15 @@ class GetAllocatedCaseServiceTest {
           ),
           listOf(AllocatedEventOffences("Burglary", "Theft", true)),
           listOf(AllocatedEventRequirement("Curfew", "Must comply with curfew", "6 months")),
-          listOf(AllocatedEventLicenceCondition("test", "test")),
+          listOf(AllocatedEventLicenceCondition("test", "test", LocalDate.now())),
         ),
       ),
+    )
+
+    val deliusPersonSummary = PersonSummary(
+      crn = crn,
+      name = Name(forename = "John", middleName = null, surname = "Doe"),
+      "COMMUNITY",
     )
 
     val deliusCrnRestrictionStatus = DeliusCrnRestrictionStatus(
@@ -182,6 +197,7 @@ class GetAllocatedCaseServiceTest {
 
     // Arrange
     coEvery { workforceAllocationsToDeliusApiClient.getAllocatedDeliusCaseView(any()) } returns Mono.just(deliusCaseView)
+    coEvery { workforceAllocationsToDeliusApiClient.getPersonByCrn(any()) } returns deliusPersonSummary
     coEvery { laoService.getCrnRestrictionStatus(any(), any()) } returns deliusCrnRestrictionStatus
     coEvery { tierApiClient.getTierByCrn(any()) } returns tier
 
@@ -191,6 +207,7 @@ class GetAllocatedCaseServiceTest {
     // Assert
     assert(result!!.tier == tier.tierScore)
     assert(result.crn == crn)
+    assert(result.type == "COMMUNITY")
     assert(result.activeEvents.size == 1)
     assert(result.activeEvents.first().sentence!!.length == "12 months")
     assert(result.activeEvents.first().offences.first().mainOffence == true)
@@ -221,7 +238,7 @@ class GetAllocatedCaseServiceTest {
           ),
           listOf(AllocatedEventOffences("Burglary", "Theft", true)),
           listOf(AllocatedEventRequirement("Curfew", "Must comply with curfew", "6 months")),
-          listOf(AllocatedEventLicenceCondition("test", "test")),
+          listOf(AllocatedEventLicenceCondition("test", "test", LocalDate.now())),
         ),
       ),
     )
